@@ -1,0 +1,133 @@
+/* Container and Heading */
+.top-pick-container {
+    padding: 80px 10%;
+    background-color: #22303ff6;
+    overflow-x: hidden; /* Prevents scrollbars during slide animations */
+}
+
+.top-pick-heading {
+    text-align: center;
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 100px;
+    color: #1a1a1a;
+    position: relative;
+}
+
+.top-pick-heading::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 5px;
+    background: #03203f;
+    margin: 15px auto 0;
+}
+
+/* Product Row Base */
+.product {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 150px;
+    gap: 50px;
+}
+
+/* Alternate Layout: Reverse every second product row */
+/* This is optional if you want to force the zigzag via CSS 
+   instead of React order, but since you hardcoded the order 
+   in JSX, this just ensures styling is consistent. */
+
+/* Product Name/Text Styling */
+.product_name {
+    flex: 1;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #bbb4b4;
+    opacity: 0; /* Managed by IntersectionObserver */
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.product_name p:last-child {
+    font-size: 1.5rem;
+    color: #061729ea;
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+.product_name span {
+    font-weight: 800;
+}
+
+/* Image Wrapper Styling */
+.image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    opacity: 0; /* Managed by IntersectionObserver */
+    transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.image img {
+    max-width: 80%;
+    height: auto;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.1));
+    transition: transform 0.5s ease;
+}
+
+.image img:hover {
+    transform: scale(1.05) rotate(2deg);
+}
+
+/* Animation Classes (Triggered by React visible class) */
+.product_name.visible,
+.image.visible {
+    opacity: 1;
+    transform: translateX(0) !important;
+}
+
+.fade-in-left {
+    transform: translateX(-100px);
+}
+
+.fade-in-right {
+    transform: translateX(100px);
+}
+
+/* Background Highlight for depth */
+.product:nth-child(odd) .image::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(0,122,255,0.05) 0%, transparent 70%);
+    z-index: -1;
+    border-radius: 50%;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .product {
+        flex-direction: column !important; /* Stack them on mobile */
+        text-align: center;
+        margin-bottom: 80px;
+    }
+
+    .top-pick-heading {
+        font-size: 2rem;
+    }
+
+    .product_name {
+        font-size: 1.8rem;
+        order: 2; /* Text always below image on mobile */
+    }
+
+    .image {
+        order: 1;
+    }
+
+    .fade-in-left, .fade-in-right {
+        transform: translateY(50px); /* Slide up instead of sideways on mobile */
+    }
+}
